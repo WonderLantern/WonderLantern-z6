@@ -1,48 +1,33 @@
-# Wonder Lantern · Nikon Z6 Three-Feature Release v1
+# Wonder Lantern · Nikon Z6 Chinese and English Development Preview
 
-[中文](README.md)
+[中文](README.md) · [Sound requirements](SOUND_SPEC.en.md) · [SHA-256](SHA256.txt)
 
-2026-10-30. For the **original Nikon Z6, based on C3.80**. Includes custom shutter sounds, extended exposure and countdown, and custom framing guides with recoverable NEF crop metadata.
+For the **first-generation Nikon Z6, based on C 3.80**. Both editions include custom shutter sound, extended exposure, custom framing guides, and rear display battery level. The optional 5 GHz module is available in the Chinese edition.
 
-## Files and installation
+## Choose a package
 
-```text
-EG162080.BIN                 One main firmware for both languages
-cn/                         Chinese cores; copy all three files to card root
-  Shuttersound.bin
-  Slowshutter.bin
-  Grid.BIN
-en/                         English cores, with the same filenames
-SHUTTER/1.WAV through 4.WAV  Four unchanged sound examples from earlier releases
-```
+| Folder | Main firmware SHA-256 prefix | Contents |
+| --- | --- | --- |
+| [cn/](cn/) | `e05ef59c` | Chinese menus, four user modules, and optional `WiFi5G.BIN` |
+| [en/](en/) | `1e4e572e` | English menus and four user modules. Uses the camera's original wireless behavior. |
+| [SHUTTER/](SHUTTER/) | | Shared example sounds for slots 1–4 |
 
-1. Turn the camera off. Back up your sounds, settings files and current matching firmware/core set.
-2. Copy `EG162080.BIN` and the three files **inside** either `cn/` or `en/` to the card root. Do not copy the language directory as a substitute. This release updates both the main firmware and Grid core; use the matching files.
-3. For the supplied examples, also copy `SHUTTER/` to the card root. Copy selectively if you already have custom sounds, to avoid replacing files with the same names.
-4. With sufficient battery power, perform the update from the camera's **Firmware version** menu. Do not interrupt power. Turn the camera off and on after completion, then wait for loading and card activity to finish. The three features are then available in Setup.
+## Installation and updates
 
-To change language later, turn the camera off and replace the three cores. Both languages share the same main firmware. Custom menu language comes from the cores, independently of the factory language setting. A missing core omits its feature menu while the other cores can still load. Do not rename or mix older SHCORE/SLOWCORE or standalone-feature cores with this firmware.
+1. Turn the camera off and back up your photos, firmware set, modules, sounds, and settings. Keep `SHUTTER/`, `ShuttersoundMEM.SEL`, `SlowshutterMEM.sel`, and `GridMEM.SEL`.
+2. Choose [cn/](cn/) or [en/](en/). Copy that folder's `EG162080.BIN` and the desired module files directly to the card root. The four user modules are `Shuttersound.bin`, `Slowshutter.bin`, `Grid.BIN`, and `BATDISP.BIN`. Keep a single firmware update file on the card and verify the copies using [SHA256.txt](SHA256.txt). Copy the sound examples only if needed, backing up any files with the same names first.
+3. For a first installation or when changing main firmware, use a sufficiently charged battery and select **Setup → Firmware version**. Proceed once the camera recognizes the update. Follow the camera prompts and keep power and the card in place while it updates. Restart and wait for card access to finish. If that edition's main firmware is already installed, replace its module files while the camera is off, then restart.
+4. When switching complete editions, use the target folder's matched main firmware and modules. When switching to English, turn the camera off and remove `WiFi5G.BIN` from the card root before updating. The four functions work without CardIO. Leave `CardIO.bin`, `CARDIOBK.BIN`, and `Z6S10006.BIN` off the card for this package.
 
-## Features
+## Using the features
 
-- **Shutter sound:** 15 numbered slots, On/Off, selection, Reload and Play. Each shot restarts the sound and cuts off the previous one during a burst. Use direction buttons/OK for the selection list and Play; other main-menu rows retain touch support. Replacing a WAV does not require reflashing; select its number or Reload, then preview it.
-- **Long Exposure & Countdown:** Enable or disable in Setup. Preserves the existing extended exposure and top LCD countdown behavior, restoring the shutter display after completion or cancellation. The switch is remembered on the card.
-- **Custom framing guides:** Direct On/Off choices in the second-level menu, plus Select and Crop & Mask entries. Slot 1 is rule of thirds; slots 2–5 are 21:9, 65:25, 4:3 and 2.35:1; slots 6–10 are empty. Factory framing-grid switch linkage is retained. With Crop & Mask enabled, the area outside the frame is blacked out on supported LCD live view and recoverable crop metadata is written to NEF files. Lightroom Develop can adjust the crop or restore the full image. JPEG-only files do not receive this metadata; with JPEG+NEF, only the NEF receives it.
+- **Shutter sound**. In **Setup → Shutter sound**, select one of 15 sounds or seven volume levels from −4 to +8 dB. Press OK or Right to confirm and preview. Confirm the same slot again to reload a replacement WAV. Each shot in a burst restarts playback.
+- **Extended exposure and countdown**. Enable this feature in Setup to use exposure times up to 900 seconds and a top LCD countdown. The setting is saved to the card.
+- **Custom Grid**. The list starts with Rule of Thirds, Mix X, Circle, and 3x3 X, followed by 21:9, 65:25, 4:3, 2.35:1, and two empty slots. The updated module uses consistent line widths on LCD and EVF and preserves the saved guide when the list order changes. Crop and Mask supports selected photo live view modes and writes reversible crop metadata to supported FX 14-bit NEF files.
+- **Rear display battery level**. The rear live view battery icon shows a value from 0 to 100. The top LCD retains its factory display.
 
-## Settings and sounds
+## Validation
 
-The camera creates these files at the card root. No default settings files are included; do not overwrite your settings with someone else's records:
+The Chinese optional Wi‑Fi module and four-feature combination passed offline startup and QEMU checks. Physical 5 GHz connectivity and throughput for this module remain unverified. The English set passed 16 offline startup combinations. The updated English framing guide display still awaits camera verification. The Bluetooth recovery and English shutter sound user reports relate to `1e4e572e`, with the installed version unverified independently.
 
-| File | Stored setting |
-|---|---|
-| ShuttersoundMEM.SEL (8B) | Sound number and switch |
-| SlowshutterMEM.sel (8B) | Long-exposure switch |
-| GridMEM.SEL (16B) | Guide switch, slot, Crop & Mask |
 
-When upgrading from the preceding three-feature release, keep all three files. From the older standalone sound version, only if the new file is absent, back up and rename the 8-byte `ShutterMEM.SEL` to `ShuttersoundMEM.SEL`. The earlier `SHUTTER.SEL` can be treated the same way. Change only the settings filename, not its contents; this does not apply to core BIN files. Wait for card activity to finish before powering off. Single-file settings do not guarantee atomic saving during sudden power loss.
-
-Sounds use `SHUTTER/1.WAV` through `15.WAV`; unused slots may be left empty. Examples 1–4 are the existing cat, film-camera shutter, bird and leaf-shutter sounds, unchanged. See [sound requirements](SOUND_SPEC.en.md).
-
-## Known limits
-
-**The existing USB/PixelCake tethering slowdown issue remains under investigation and is not fixed in this release.**
