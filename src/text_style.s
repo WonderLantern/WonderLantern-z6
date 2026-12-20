@@ -1,0 +1,21 @@
+.section .text.cn
+movs r2,#8
+str r2,[r5,#52]
+movs r2,#2
+strb r2,[r5,#25]
+movs r2,#38
+strh r2,[r5,#12]
+strh r2,[r5,#14]
+movs r2,#98
+strb r2,[r5,#18]
+
+.section .text.en
+movs r2,#1
+str r2,[r5,#52]
+movs r2,#16
+strb r2,[r5,#25]
+movs r2,#36
+strh r2,[r5,#12]
+strh r2,[r5,#14]
+movs r2,#75
+strb r2,[r5,#18]
