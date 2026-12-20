@@ -1,6 +1,6 @@
 # Wonder Lantern Z6
 
-**简体中文** · [English](README.en.md) · [完整构建指南](docs/build.md) · [许可证](LICENSE)
+**简体中文** · [English](README.en.md) · [开发文档](CONTRIBUTING.md) · [完整构建指南](docs/build.md) · [许可证](LICENSE)
 
 Nikon Z6 一代 C 3.80 的加载器和功能模块源码，对应 2026 年 12 月 14 日中英文版。用尼康原厂 `Z_6_0380.bin` 在本地构建。
 

@@ -1,6 +1,6 @@
 # Wonder Lantern Z6
 
-[简体中文](README.md) · **English** · [Full build guide](docs/build.en.md) · [License](LICENSE)
+[简体中文](README.md) · **English** · [Developer guide](CONTRIBUTING.en.md) · [Full build guide](docs/build.en.md) · [License](LICENSE)
 
 Loader and feature sources for the original Nikon Z6 C 3.80, matching the Chinese and English editions of December 14, 2026. Build locally with Nikon’s original `Z_6_0380.bin`.
 
